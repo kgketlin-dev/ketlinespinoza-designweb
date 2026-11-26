@@ -2923,6 +2923,8 @@
         }
       })();
     </script>
+    <!-- Painel de Páginas: visitas, rolagem, cliques e pedidos confirmados -->
+    <script async src="https://painel-ketlinespinoza.vercel.app/t.js" data-site="kp_c6n2epdjdvjhursz"></script>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
@@ -4124,6 +4126,7 @@
           if (!ok) msg += `\n\n━━━━━━━━━━\n${fullMsg(d, proto)}`;
           const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
           if (window.fbq) fbq("track", "Lead", { content_name: "Pedido de design", value: t.sum, currency: "BRL" });
+          if (window.kpTrack) kpTrack("lead", t.sum || null);
           window.dataLayer = window.dataLayer || [];
           dataLayer.push({ event: "pedido_enviado", value: t.sum || 0, currency: "BRL", transaction_id: proto });
           if (window.gtag) gtag("event", "conversion", { send_to: "AW-18485665071/qiVECISHpIwdEK-60-5E", value: t.sum || 1, currency: "BRL", transaction_id: proto });
