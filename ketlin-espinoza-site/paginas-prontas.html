@@ -10,7 +10,11 @@
 <link rel="apple-touch-icon" href="/imagens/paginas-prontas/apple-touch-icon.png">
 <meta name="theme-color" content="#170930">
 <link rel="preload" href="/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/poppins-500.woff2) format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/poppins-700.woff2) format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/poppins-800.woff2) format('woff2')}</style>
+<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/poppins-400.woff2) format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/poppins-500.woff2) format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-600.woff2) format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/poppins-700.woff2) format('woff2')}@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/poppins-800.woff2) format('woff2')}.passos-sec{background:#e4d4f6}
+.depo-lista{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;margin-top:30px}
+.depo-lista img{display:block;max-width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
+@media (max-width:520px){.selos{flex-wrap:wrap;justify-content:center;gap:4px 12px;border-radius:18px}.selos span{white-space:normal;text-align:left}}
+</style>
 
 <style>
 /* =========================================================
@@ -336,6 +340,10 @@ details p{padding:0 0 18px;color:var(--mut);line-height:1.65}
   .demo .tela-demo{border-width:4px;border-radius:14px}
   .demo .passinhos{flex-direction:column;align-items:center}
 }
+.passos-sec{background:#e4d4f6}
+.depo-lista{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;margin-top:30px}
+.depo-lista img{display:block;max-width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
+@media (max-width:520px){.selos{flex-wrap:wrap;justify-content:center;gap:4px 12px;border-radius:18px}.selos span{white-space:normal;text-align:left}}
 </style>
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];var go=function(){t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};if(b.readyState==='complete')setTimeout(go,1);else f.addEventListener('load',function(){setTimeout(go,1)})}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','890414720688483');fbq('track','PageView');
@@ -358,8 +366,8 @@ document.addEventListener('click',function(e){if(!window.fbq||!e.target.closest)
       <p class="sub">Mesmo que você não saiba nada de design ou programação.</p>
       <div class="selos">
         <span>Pronta em minutos</span>
-        <span>Qualquer IA</span>
-        <span>Publicação grátis</span>
+        <span>Tutorial Completo</span>
+        <span>Você sai com a página pronta e publicada</span>
       </div>
     </div>
     <picture class="hero-comparativo">
@@ -373,20 +381,14 @@ document.addEventListener('click',function(e){if(!window.fbq||!e.target.closest)
   </div>
 </header>
 
-<!-- 2b. DEMO: trecho da videoaula em loop (funciona como GIF, mas bem mais leve) -->
-<section class="escuro demo" id="demo">
+<!-- 2b. DEPOIMENTOS (mesmos do site ketlinespinozadesign.com) -->
+<section class="escuro depo" id="depoimentos">
   <div class="w c">
-    <h2 class="h2 estreito">Veja a IA transformando uma <mark>página pronta</mark> em uma página com a cara da marca</h2>
-    <div class="tela-demo">
-      <video autoplay muted loop playsinline preload="metadata" poster="/imagens/paginas-prontas/demo-capa.webp" width="1080" height="540" aria-label="Demonstração: a IA personalizando uma página pronta">
-        <source src="/imagens/paginas-prontas/demo.webm" type="video/webm">
-        <source src="/imagens/paginas-prontas/demo.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="passinhos">
-      <span><i>1</i>Envie a página, o prompt e a sua marca</span>
-      <span><i>2</i>A IA personaliza tudo</span>
-      <span><i>3</i>Página pronta em minutos</span>
+    <h2 class="h2 estreito">O que meus clientes dizem sobre as <mark>páginas que eu crio</mark></h2>
+    <div class="depo-lista">
+      <img loading="lazy" src="/imagens/dp2.webp" width="227" height="175" alt="Depoimento: Tô amando tudo, tá lindo, tô emocionada" decoding="async">
+      <img loading="lazy" src="/imagens/dp1.webp" width="252" height="175" alt="Depoimento: A página tá linda, obrigada" decoding="async">
+      <img loading="lazy" src="/imagens/dp4.webp" width="339" height="154" alt="Depoimento: Ficou perfeito, muito obrigada" decoding="async">
     </div>
   </div>
 </section>
@@ -417,15 +419,8 @@ document.addEventListener('click',function(e){if(!window.fbq||!e.target.closest)
           <figure class="depois"><img loading="lazy" src="/imagens/paginas-prontas/ad-captura-depois.webp" alt="A mesma Página de Captura depois da IA, com logo, cores, foto e textos de um escritório de advocacia" width="1200" height="542"><figcaption>Depois: com a marca</figcaption></figure>
         </div>
       </div>
-      <div>
-        <p class="ad-leg">Página de Vendas para um treinamento<small>Personalizada no ChatGPT</small></p>
-        <div class="ad-par">
-          <figure class="antes"><img loading="lazy" src="/imagens/paginas-prontas/ad-vendas-antes.webp" alt="Template da Página de Vendas antes da personalização" width="640" height="308"><figcaption>Antes: o template</figcaption></figure>
-          <figure class="depois"><img loading="lazy" src="/imagens/paginas-prontas/ad-vendas-depois.webp" alt="A mesma Página de Vendas depois da IA, com nova identidade visual, foto e textos" width="1200" height="577"><figcaption>Depois: com a marca</figcaption></figure>
-        </div>
-      </div>
     </div>
-    <p class="nota">Exemplos reais feitos na videoaula, com uma marca fictícia criada para a demonstração.</p>
+    <p class="nota">Exemplo real feito na videoaula, com uma marca fictícia criada para a demonstração.</p>
     <div class="cta-meio">
       <a href="https://pay.kiwify.com.br/CixApVg" class="btn">Quero minhas páginas</a>
     </div>
@@ -464,7 +459,7 @@ document.addEventListener('click',function(e){if(!window.fbq||!e.target.closest)
 </section>
 
 <!-- 7. PASSOS -->
-<section class="cinza">
+<section class="passos-sec">
   <div class="w c">
     <h2 class="h2 estreito">Esses são os <mark>4 passos</mark> para você usar as Páginas Prontas para Personalizar com IA</h2>
     <div class="passos">
@@ -593,10 +588,7 @@ document.addEventListener('click',function(e){if(!window.fbq||!e.target.closest)
       <a href="https://pay.kiwify.com.br/CixApVg" class="btn">Quero minhas páginas</a>
       <div class="selos-pag">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l4 4-4 4-4-4z"/><path d="M12 14l4 4-4 4-4-4z"/><path d="M2 12l4-4 4 4-4 4z"/><path d="M14 12l4-4 4 4-4 4z"/></svg>Pix</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Cartão de crédito</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 7.8a4.2 4.2 0 1 1 0 8.4c-2.3 0-3.8-1.9-6.2-4.2-2.4-2.3-3.9-4.2-6.2-4.2a4.2 4.2 0 1 0 0 8.4c2.3 0 3.8-1.9 6.2-4.2 2.4-2.3 3.9-4.2 6.2-4.2z"/></svg>Acesso Vitalício</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>Acesso imediato</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 7.8a4.2 4.2 0 1 1 0 8.4c-2.3 0-3.8-1.9-6.2-4.2-2.4-2.3-3.9-4.2-6.2-4.2a4.2 4.2 0 1 0 0 8.4c2.3 0 3.8-1.9 6.2-4.2 2.4-2.3 3.9-4.2 6.2-4.2z"/></svg>Acesso imediato e vitalício</span>
       </div>
       <div class="garantia">
         <div class="selo"><b>7</b><small>DIAS</small></div>
@@ -667,10 +659,7 @@ document.addEventListener('click',function(e){if(!window.fbq||!e.target.closest)
       <a href="https://pay.kiwify.com.br/CixApVg" class="btn">Quero minhas páginas</a>
       <div class="selos-pag">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l4 4-4 4-4-4z"/><path d="M12 14l4 4-4 4-4-4z"/><path d="M2 12l4-4 4 4-4 4z"/><path d="M14 12l4-4 4 4-4 4z"/></svg>Pix</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Cartão de crédito</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 7.8a4.2 4.2 0 1 1 0 8.4c-2.3 0-3.8-1.9-6.2-4.2-2.4-2.3-3.9-4.2-6.2-4.2a4.2 4.2 0 1 0 0 8.4c2.3 0 3.8-1.9 6.2-4.2 2.4-2.3 3.9-4.2 6.2-4.2z"/></svg>Acesso Vitalício</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>Acesso imediato</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 7.8a4.2 4.2 0 1 1 0 8.4c-2.3 0-3.8-1.9-6.2-4.2-2.4-2.3-3.9-4.2-6.2-4.2a4.2 4.2 0 1 0 0 8.4c2.3 0 3.8-1.9 6.2-4.2 2.4-2.3 3.9-4.2 6.2-4.2z"/></svg>Acesso imediato e vitalício</span>
       </div>
       <div class="garantia">
         <div class="selo"><b>7</b><small>DIAS</small></div>
