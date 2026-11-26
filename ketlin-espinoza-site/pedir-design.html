@@ -2062,17 +2062,30 @@
         background: var(--primary);
       }
       .ai h1 {
-        font-size: clamp(27px, 3.4vw, 32px);
-        line-height: 1.2;
+        font-size: clamp(36px, 5.2vw, 54px);
+        line-height: 1.1;
         font-weight: 500;
         color: var(--text);
-        letter-spacing: -0.5px;
-        max-width: 780px;
+        letter-spacing: -1.4px;
+        max-width: 860px;
         margin: 0 auto;
       }
       .ai h1 b {
         font-weight: 700;
         color: var(--primary);
+      }
+      .ai h1 .br-desk {
+        display: none;
+      }
+      @media (min-width: 900px) {
+        .ai h1 {
+          max-width: none;
+          /* deixa a headline passar da largura do chat sem gerar rolagem lateral */
+          margin: 0 calc((780px - min(100vw - 40px, 1000px)) / 2);
+        }
+        .ai h1 .br-desk {
+          display: inline;
+        }
       }
       .ai__price {
         margin-top: 12px;
@@ -2104,6 +2117,15 @@
         transition:
           border-color 0.2s,
           color 0.2s;
+      }
+      /* 5 sugestões no desktop, 4 no celular */
+      .sug:nth-child(n + 6) {
+        display: none;
+      }
+      @media (max-width: 600px) {
+        .sug:nth-child(n + 5) {
+          display: none;
+        }
       }
       .sug:hover,
       .sug:focus-visible {
@@ -2965,8 +2987,8 @@
       <div class="ai__stage">
         <div class="ai__intro" id="intro">
           <p class="ai__pill"><i aria-hidden="true"></i>Velocidade de IA, acabamento profissional</p>
-          <h1>Seu design pronto <b>ainda hoje</b>, feito por uma designer de verdade.</h1>
-          <p class="ai__price">Serviço pago · artes a partir de <strong>R$ 30</strong> · você vê o valor antes de confirmar</p>
+          <h1>Seu design pronto <b>ainda hoje</b>,<br class="br-desk" /> feito por uma designer de verdade.</h1>
+          <p class="ai__price">Artes a partir de <strong>R$ 30</strong> · você vê o valor antes de confirmar</p>
         </div>
         <div class="ai__chatbar" id="chatbar" hidden>
           <span class="chat__ava"><img src="imagens/avatar-ia.svg" width="40" height="40" alt="" /></span>
@@ -3000,7 +3022,7 @@
             <li><span>2</span><p><strong>Veja o valor e confirme</strong>O valor do serviço aparece no chat antes de enviar. Você só paga depois que eu confirmar o pedido.</p></li>
             <li><span>3</span><p><strong>Finalize no WhatsApp</strong>Eu recebo e confirmo sua demanda, você paga via Pix e recebe com até 3 rodadas de ajustes grátis.</p></li>
           </ol>
-          <p class="human"><svg class="i"><use href="#i-user" /></svg>Designer formada, +9 anos de experiência. Seus dados são usados só para atender o seu pedido. <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+          <p class="human"><svg class="i"><use href="#i-user" /></svg>Designer formada, +9 anos de experiência. Seus dados são usados só para atender o seu pedido.</p>
         </div>
       </div>
     </main>
