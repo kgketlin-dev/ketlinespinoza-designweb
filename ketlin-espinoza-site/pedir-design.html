@@ -3434,10 +3434,31 @@
             type: "text",
             ac: "name",
             min: 2,
-            say: () => ["Seu briefing está quase pronto! <b>Como posso te chamar?</b>", "Seu WhatsApp não precisa digitar: no final você recebe um link pra enviar a demanda direto pra Ketlin."],
+            say: () => ["Seu briefing está quase pronto! <b>Como posso te chamar?</b>"],
             ph: "Nome e sobrenome",
             err: "Me diz seu nome pra eu identificar sua demanda.",
             label: "Nome",
+          },
+          {
+            key: "whatsapp",
+            stage: 4,
+            type: "tel",
+            say: () => [`Prazer, ${first()}! <b>Qual o seu WhatsApp com DDD?</b>`, "É por ele que a Ketlin confirma a sua demanda e envia o material."],
+            ph: "(00) 00000-0000",
+            err: "Digite um WhatsApp válido com DDD, ex.: (54) 99999-9999.",
+            label: "WhatsApp",
+          },
+          {
+            key: "email",
+            stage: 4,
+            type: "email",
+            optional: true,
+            ac: "email",
+            say: () => ["E o seu <b>e-mail</b>? Assim você recebe uma cópia do pedido."],
+            ph: "seuemail@exemplo.com",
+            skip: "Prefiro não informar",
+            err: "Esse e-mail parece incompleto. Confere pra mim?",
+            label: "E-mail",
           },
           {
             key: "empresa",
@@ -3575,7 +3596,7 @@
           const off = !q || cardTypes.includes(q.type);
           input.disabled = off;
           input.placeholder = !q ? "" : q.type === "review" ? "Confira o valor acima" : off ? "Use as opções acima" : q.ph || "Digite sua resposta";
-          input.setAttribute("inputmode", q && q.type === "tel" ? "tel" : "text");
+          input.setAttribute("inputmode", q && (q.type === "tel" || q.type === "email") ? q.type : "text");
           input.setAttribute("autocomplete", q && q.type === "tel" ? "tel" : (q && q.ac) || "off");
           input.setAttribute("maxlength", (q && q.max) || 500);
           attach.classList.toggle("is-hint", !!q && q.type === "files");
@@ -3703,6 +3724,7 @@
             const d = digits(v);
             return d.length < 10 || d.length > 13 ? q.err : "";
           }
+          if (q.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : q.err;
           if (q.min && v.length < q.min) return q.err;
           return "";
         }
@@ -3923,7 +3945,7 @@
             arquivos: files.map((f) => f.name).join(", ") + (ans.arquivosNota ? (files.length ? " · " : "") + "Obs.: " + ans.arquivosNota : ""),
             nome: ans.nome || "",
             whatsapp: ans.whatsapp || "",
-            email: "",
+            email: ans.email || "",
             empresa: ans.empresa || "",
             perfil: ans.perfil || "",
           };
@@ -4011,6 +4033,8 @@
             ["Arquivos", files.length ? `${files.length} arquivo(s)` + (ans.arquivosNota ? " + observação" : "") : ans.arquivosNota ? "Observação enviada" : "Nenhum", "arquivos"],
             ["Referências", d.referencias, "referencias"],
             ["Nome", d.nome, "nome"],
+            ["WhatsApp", d.whatsapp, "whatsapp"],
+            ["E-mail", d.email, "email"],
             ["Empresa", d.empresa, "empresa"],
             ["Perfil", d.perfil, "perfil"],
           ]
@@ -4056,6 +4080,7 @@
             `🏷️ ${CONFIG.etiqueta}\n*Nova demanda pelo site*\n*Protocolo:* ${proto}\n\n` +
             L("Cliente", d.nome) +
             L("WhatsApp", d.whatsapp ? `${d.whatsapp} · wa.me/55${digits(d.whatsapp)}` : "") +
+            L("E-mail", d.email) +
             L("Empresa", d.empresa) +
             L("Perfil", d.perfil) +
             "\n" +
